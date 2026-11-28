@@ -1,4 +1,5 @@
 # Homebrew packages, installed by .chezmoiscripts/run_onchange_after_10-brew-bundle.
+# On Linux only brews are installed (no macos_brews, casks, vscode or mas).
 # common is installed everywhere, personal only on the personal profile, and
 # aws/gcp/azure only when chosen at init. Machine-specific extras go in the
 # local ~/.config/chezmoi/Brewfile.local instead.
@@ -9,7 +10,6 @@ packages:
     brews:
       - "bat"
       - "chezmoi"
-      - "container"
       - "coreutils"
       - "direnv"
       - "dos2unix"
@@ -34,7 +34,6 @@ packages:
       - "lazygit"
       - "lsd"
       - "markdownlint-cli2"
-      - "mas"
       - "mise"
       - "neovim"
       - "pre-commit"
@@ -54,6 +53,10 @@ packages:
       - "yq"
       - "zoxide"
       - "zsh"
+    # Formulae that only exist on macOS
+    macos_brews:
+      - "container"
+      - "mas"
     casks:
       - "antigravity-cli"
       - "claude"

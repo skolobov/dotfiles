@@ -3,7 +3,10 @@
 # Install Homebrew (and with it the Xcode Command Line Tools) on a new Mac.
 set -eu
 if [ ! -x /opt/homebrew/bin/brew ] && [ ! -x /usr/local/bin/brew ]; then
-  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  # Download first: a failed download must fail this script, so chezmoi
+  # retries it instead of recording it as done
+  installer=$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)
+  /bin/bash -c "${installer}"
 fi
 {{ else if eq .chezmoi.os "linux" -}}
 #!/bin/sh
@@ -12,6 +15,9 @@ fi
 # without a bottle (on Debian or Ubuntu: build-essential procps curl file git).
 set -eu
 if [ ! -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
-  NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  installer=$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)
+  # NONINTERACTIVE=1 never prompts for sudo, so authenticate first
+  sudo -v
+  NONINTERACTIVE=1 /bin/bash -c "${installer}"
 fi
 {{ end -}}

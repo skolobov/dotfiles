@@ -1,5 +1,6 @@
-# Homebrew: Apple Silicon, Intel or Linux; skipped quietly until it's installed
-for brew in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+# Homebrew: Linux first (a Linux host may also have /usr/local/bin/brew),
+# then Apple Silicon or Intel; skipped quietly until it's installed
+for brew in /home/linuxbrew/.linuxbrew/bin/brew /opt/homebrew/bin/brew /usr/local/bin/brew; do
   [[ -x "${brew}" ]] && eval "$("${brew}" shellenv zsh)" && break
 done
 unset brew

@@ -5,4 +5,13 @@ set -eu
 if [ ! -x /opt/homebrew/bin/brew ] && [ ! -x /usr/local/bin/brew ]; then
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 fi
+{{ else if eq .chezmoi.os "linux" -}}
+#!/bin/sh
+# Install Homebrew on Linux into /home/linuxbrew/.linuxbrew. The installer
+# needs sudo to create that directory, plus build tools for the few formulae
+# without a bottle (on Debian or Ubuntu: build-essential procps curl file git).
+set -eu
+if [ ! -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
+  NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+fi
 {{ end -}}

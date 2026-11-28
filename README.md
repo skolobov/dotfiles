@@ -1,6 +1,8 @@
 # Sergei Kolobov's dotfiles
 
-macOS dotfiles managed with [chezmoi](https://www.chezmoi.io).
+macOS and Linux dotfiles managed with [chezmoi](https://www.chezmoi.io). On
+Linux, Homebrew installs into `/home/linuxbrew/.linuxbrew` and only formulae
+are installed: no casks, VS Code extensions or App Store apps.
 
 ## What's inside
 

@@ -1,8 +1,8 @@
 # Fish shell configuration file
 # https://github.com/skolobov/dotfiles
 
-# Homebrew: Apple Silicon or Intel
-for brew in /opt/homebrew/bin/brew /usr/local/bin/brew
+# Homebrew: Apple Silicon, Intel or Linux
+for brew in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew
     if test -x $brew
         $brew shellenv fish | source
         break

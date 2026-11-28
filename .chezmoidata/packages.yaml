@@ -10,7 +10,6 @@ packages:
     brews:
       - "bat"
       - "chezmoi"
-      - "coreutils"
       - "direnv"
       - "dos2unix"
       - "fd"
@@ -26,7 +25,6 @@ packages:
       - "httpie"
       - "ipcalc"
       - "jq"
-      - "k3d"
       - "k9s"
       - "krew"
       - "kubectx"
@@ -46,17 +44,20 @@ packages:
       - "trivy"
       - "usage"
       - "uv"
-      - "watch"
-      - "wget"
       - "worktrunk"
       - "yamllint"
       - "yq"
       - "zoxide"
-      - "zsh"
-    # Formulae that only exist on macOS
+    # Formulae only for macOS: they don't exist on Linux, Linux already ships
+    # them (coreutils, watch, wget, zsh), or they need Docker (k3d)
     macos_brews:
       - "container"
+      - "coreutils"
+      - "k3d"
       - "mas"
+      - "watch"
+      - "wget"
+      - "zsh"
     casks:
       - "antigravity-cli"
       - "claude"

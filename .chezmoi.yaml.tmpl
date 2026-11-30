@@ -41,6 +41,9 @@ data:
 {{- else }}
   workContexts: []
 {{- end }}
+# Fixed file modes on every machine: Ubuntu gives users umask 002, so without
+# this, modes would flip between 644 and 664 depending on how chezmoi runs.
+umask: 0o022
 # Externals (Oh My Zsh and plugins) are third-party code refreshed weekly;
 # keep them out of diff and status so local changes stay reviewable.
 diff:

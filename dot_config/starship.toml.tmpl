@@ -8,6 +8,7 @@ palette = "catppuccin_mocha"
 add_newline = true
 
 format = """
+$hostname\
 $shlvl\
 $directory\
 $git_branch\
@@ -34,6 +35,14 @@ $line_break\
 $jobs\
 $time\
 $character"""
+
+# The machine's name: always on Linux hosts (Herdr sessions there aren't SSH
+# sessions, so "SSH only" would hide it), only over SSH on the Mac
+[hostname]
+ssh_only = {{ eq .chezmoi.os "darwin" }}
+ssh_symbol = ""
+format = "[$hostname]($style) "
+style = "bold peach"
 
 [character]
 # Note the use of Catppuccin color 'maroon'

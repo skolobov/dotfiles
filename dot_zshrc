@@ -27,7 +27,8 @@ ZSH_THEMES_DIR="${HOME}/.config/zsh/themes"
 # ssh-agent: reuse the macOS agent and load passphrases stored in the Keychain
 # (store one once with: /usr/bin/ssh-add --apple-use-keychain ~/.ssh/<key>)
 zstyle :omz:plugins:ssh-agent honor-existing yes
-zstyle :omz:plugins:ssh-agent ssh-add-args --apple-load-keychain
+# --apple-load-keychain only exists in macOS ssh-add
+[[ "${OSTYPE}" == darwin* ]] && zstyle :omz:plugins:ssh-agent ssh-add-args --apple-load-keychain
 zstyle :omz:plugins:ssh-agent quiet yes
 
 # Add wisely, as too many plugins slow down shell startup.
